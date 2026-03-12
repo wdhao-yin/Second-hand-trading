@@ -1,0 +1,292 @@
+﻿﻿﻿﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鍙戝竷鍟嗗搧 - 浜屾墜浜ゆ槗骞冲彴</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+        }
+        
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background-color: var(--light-color);
+        }
+        
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .form-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        .form-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--dark-color);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            font-weight: 500;
+            margin-bottom: 5px;
+            display: block;
+        }
+        
+        .form-control {
+            border-radius: 4px;
+            border: 1px solid #ced4da;
+            padding: 10px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+        
+        .btn-primary:hover {
+            background-color: #0069d9;
+        }
+        
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 瀵艰埅鏍?-->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-shopping-bag"></i> 浜屾墜浜ゆ槗骞冲彴
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">棣栭〉</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="categories.html">鍒嗙被</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="publish.html">鍙戝竷鍟嗗搧</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <div class="search-box me-3">
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="鎼滅储鍟嗗搧..." id="search-input">
+                            <button class="btn btn-outline-primary" onclick="searchProducts()">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <a href="login.html" class="btn btn-outline-primary me-2" id="login-btn">鐧诲綍</a>
+                    <a href="register.html" class="btn btn-primary" id="register-btn">娉ㄥ唽</a>
+                    <div class="dropdown ms-3 d-none" id="user-menu">
+                        <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="profile.html">涓汉涓績</a></li>
+                            <li><a class="dropdown-item" href="my-products.html">鎴戠殑鍟嗗搧</a></li>
+                            <li><a class="dropdown-item" href="my-orders.html">鎴戠殑璁㈠崟</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="logout()">閫€鍑虹櫥褰?/a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 鍙戝竷鍟嗗搧琛ㄥ崟 -->
+    <div class="form-container">
+        <h2 class="form-title">鍙戝竷浜屾墜鍟嗗搧</h2>
+        <form onsubmit="publishProduct(event)">
+            <div class="form-group">
+                <label for="title">鍟嗗搧鏍囬</label>
+                <input type="text" class="form-control" id="title" placeholder="璇疯緭鍏ュ晢鍝佹爣棰? required>
+            </div>
+            <div class="form-group">
+                <label for="category">鍟嗗搧鍒嗙被</label>
+                <select class="form-control" id="category" required>
+                    <option value="">璇烽€夋嫨鍒嗙被</option>
+                    <!-- 鍒嗙被灏嗛€氳繃JavaScript鍔ㄦ€佸姞杞?-->
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="price">鍟嗗搧浠锋牸</label>
+                <div class="input-group">
+                    <span class="input-group-text">楼</span>
+                    <input type="number" class="form-control" id="price" placeholder="璇疯緭鍏ュ晢鍝佷环鏍? step="0.01" min="0" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="description">鍟嗗搧鎻忚堪</label>
+                <textarea class="form-control" id="description" rows="5" placeholder="璇疯缁嗘弿杩板晢鍝佺殑鎴愯壊銆佷娇鐢ㄦ儏鍐电瓑淇℃伅" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="images">鍟嗗搧鍥剧墖</label>
+                <input type="text" class="form-control" id="images" placeholder="璇疯緭鍏ュ浘鐗嘦RL锛屽涓浘鐗囩敤閫楀彿鍒嗛殧">
+                <small class="form-text text-muted">寤鸿涓婁紶2-3寮犳竻鏅扮殑鍟嗗搧鍥剧墖</small>
+            </div>
+            <div class="form-group">
+                <label for="location">浜ゆ槗鍦扮偣</label>
+                <input type="text" class="form-control" id="location" placeholder="璇疯緭鍏ヤ氦鏄撳湴鐐?>
+            </div>
+            <div class="text-center">
+                <button type="submit" class="btn btn-primary">鍙戝竷鍟嗗搧</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- 椤佃剼 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h4>鍏充簬鎴戜滑</h4>
+                    <p>浜屾墜浜ゆ槗骞冲彴鑷村姏浜庝负鐢ㄦ埛鎻愪緵瀹夊叏銆佷究鎹风殑浜屾墜鍟嗗搧浜ゆ槗鏈嶅姟銆?/p>
+                </div>
+                <div class="col-md-4">
+                    <h4>蹇€熼摼鎺?/h4>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-light">棣栭〉</a></li>
+                        <li><a href="categories.html" class="text-light">鍒嗙被</a></li>
+                        <li><a href="publish.html" class="text-light">鍙戝竷鍟嗗搧</a></li>
+                        <li><a href="about.html" class="text-light">鍏充簬鎴戜滑</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h4>鑱旂郴鎴戜滑</h4>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-envelope"></i> contact@secondhand.com</li>
+                        <li><i class="fas fa-phone"></i> 138-0013-8000</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <p>&copy; 2026 浜屾墜浜ゆ槗骞冲彴. 淇濈暀鎵€鏈夋潈鍒?</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+        // 鍏ㄥ眬鍙橀噺
+        let user = null;
+
+        // 鍒濆鍖?
+        document.addEventListener('DOMContentLoaded', function() {
+            checkLoginStatus();
+            loadCategories();
+        });
+
+        // 妫€鏌ョ櫥褰曠姸鎬?
+        function checkLoginStatus() {
+            user = localStorage.getItem('user');
+            if (user) {
+                user = JSON.parse(user);
+                document.getElementById('login-btn').classList.add('d-none');
+                document.getElementById('register-btn').classList.add('d-none');
+                document.getElementById('user-menu').classList.remove('d-none');
+            } else {
+                alert('璇峰厛鐧诲綍');
+                window.location.href = 'login.html';
+            }
+        }
+
+        // 鍔犺浇鍒嗙被
+        function loadCategories() {
+            axios.get('http://localhost:8081/api/category/active')
+                .then(response => {
+                    const categories = response.data.data;
+                    const select = document.getElementById('category');
+                    
+                    categories.forEach(category => {
+                        const option = document.createElement('option');
+                        option.value = category.id;
+                        option.textContent = category.name;
+                        select.appendChild(option);
+                    });
+                })
+                .catch(error => {
+                    console.error('鍔犺浇鍒嗙被澶辫触:', error);
+                });
+        }
+
+        // 鍙戝竷鍟嗗搧
+        function publishProduct(event) {
+            event.preventDefault();
+            
+            if (!user) {
+                alert('璇峰厛鐧诲綍');
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            const product = {
+                userId: user.id,
+                categoryId: parseInt(document.getElementById('category').value),
+                title: document.getElementById('title').value,
+                description: document.getElementById('description').value,
+                price: parseFloat(document.getElementById('price').value),
+                images: document.getElementById('images').value,
+                location: document.getElementById('location').value
+            };
+            
+            axios.post('http://localhost:8081/api/product', product)
+            .then(response => {
+                alert('鍙戝竷鎴愬姛锛?);
+                window.location.href = 'my-products.html';
+            })
+            .catch(error => {
+                console.error('鍙戝竷澶辫触:', error);
+                alert('鍙戝竷澶辫触锛岃妫€鏌ヤ俊鎭?);
+            });
+        }
+
+        // 鎼滅储鍟嗗搧
+        function searchProducts() {
+            const keyword = document.getElementById('search-input').value;
+            if (keyword) {
+                window.location.href = `search.html?keyword=${keyword}`;
+            }
+        }
+
+        // 閫€鍑虹櫥褰?
+        function logout() {
+            localStorage.removeItem('user');
+            window.location.reload();
+        }
+    </script>
+</body>
+</html>
+

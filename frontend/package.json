@@ -1,0 +1,24 @@
+{
+  "name": "secondhand-frontend",
+  "version": "1.0.0",
+  "private": false,
+  "scripts": {
+    "serve": "vue-cli-service serve",
+    "build": "vue-cli-service build",
+    "lint": "vue-cli-service lint"
+  },
+  "dependencies": {
+    "vue": "^3.3.4",
+    "vue-router": "^4.2.5",
+    "axios": "^1.4.0",
+    "element-plus": "^2.3.4"
+  },
+  "devDependencies": {
+    "@vue/cli-service": "^5.0.8"
+  },
+  "overrides": {
+    "postcss": "8.4.49",
+    "serialize-javascript": "6.0.2",
+    "webpack-dev-server": "5.2.2"
+  }
+}

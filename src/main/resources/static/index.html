@@ -1,0 +1,478 @@
+﻿﻿﻿﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>浜屾墜浜ゆ槗骞冲彴</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+        }
+        
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background-color: var(--light-color);
+        }
+        
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 0;
+        }
+        
+        .product-card {
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+        }
+        
+        .product-image {
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px 8px 0 0;
+        }
+        
+        .price {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--danger-color);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background-color: #0069d9;
+        }
+        
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+        
+        .form-container {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        .form-title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+        
+        .category-card {
+            text-align: center;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: white;
+            transition: transform 0.3s ease;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .category-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .badge {
+            font-size: 0.75rem;
+        }
+        
+        .nav-link.active {
+            font-weight: 600;
+            color: var(--primary-color) !important;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 40px 0;
+            }
+            
+            .product-image {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 瀵艰埅鏍?-->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-shopping-bag"></i> 浜屾墜浜ゆ槗骞冲彴
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">棣栭〉</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="categories.html">鍒嗙被</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="publish.html">鍙戝竷鍟嗗搧</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <div class="search-box me-3">
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="鎼滅储鍟嗗搧..." id="search-input">
+                            <button class="btn btn-outline-primary" onclick="searchProducts()">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <a href="login.html" class="btn btn-outline-primary me-2" id="login-btn">鐧诲綍</a>
+                    <a href="register.html" class="btn btn-primary" id="register-btn">娉ㄥ唽</a>
+                    <div class="dropdown ms-3 d-none" id="user-menu">
+                        <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="profile.html">涓汉涓績</a></li>
+                            <li><a class="dropdown-item" href="my-products.html">鎴戠殑鍟嗗搧</a></li>
+                            <li><a class="dropdown-item" href="my-orders.html">鎴戠殑璁㈠崟</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="logout()">閫€鍑虹櫥褰?/a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 鑻遍泟鍖?-->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1 class="display-4 mb-4">鍙戠幇浼樿川浜屾墜鍟嗗搧</h1>
+                    <p class="lead mb-4">涔板崠浜屾墜锛岀幆淇濈敓娲?/p>
+                    <div class="input-group mb-3" style="max-width: 500px;">
+                        <input type="text" class="form-control" placeholder="鎼滅储浣犳兂瑕佺殑鍟嗗搧..." id="hero-search">
+                        <button class="btn btn-light" onclick="heroSearch()">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=second%20hand%20marketplace%20concept%20illustration%20with%20people%20trading%20items&image_size=landscape_16_9" alt="浜屾墜浜ゆ槗" class="img-fluid rounded">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 鍒嗙被鍖?-->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">鍟嗗搧鍒嗙被</h2>
+            <div class="row g-4" id="categories-container">
+                <!-- 鍒嗙被灏嗛€氳繃JavaScript鍔ㄦ€佸姞杞?-->
+            </div>
+        </div>
+    </section>
+
+    <!-- 鐑棬鍟嗗搧 -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">鐑棬鍟嗗搧</h2>
+            <div class="row g-4" id="products-container">
+                <!-- 鍟嗗搧灏嗛€氳繃JavaScript鍔ㄦ€佸姞杞?-->
+            </div>
+            <div class="text-center mt-5">
+                <button class="btn btn-primary" onclick="loadMoreProducts()">鍔犺浇鏇村</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 椤佃剼 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h4>鍏充簬鎴戜滑</h4>
+                    <p>浜屾墜浜ゆ槗骞冲彴鑷村姏浜庝负鐢ㄦ埛鎻愪緵瀹夊叏銆佷究鎹风殑浜屾墜鍟嗗搧浜ゆ槗鏈嶅姟銆?/p>
+                </div>
+                <div class="col-md-4">
+                    <h4>蹇€熼摼鎺?/h4>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-light">棣栭〉</a></li>
+                        <li><a href="categories.html" class="text-light">鍒嗙被</a></li>
+                        <li><a href="publish.html" class="text-light">鍙戝竷鍟嗗搧</a></li>
+                        <li><a href="about.html" class="text-light">鍏充簬鎴戜滑</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h4>鑱旂郴鎴戜滑</h4>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-envelope"></i> contact@secondhand.com</li>
+                        <li><i class="fas fa-phone"></i> 138-0013-8000</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <p>&copy; 2026 浜屾墜浜ゆ槗骞冲彴. 淇濈暀鎵€鏈夋潈鍒?</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 鍟嗗搧璇︽儏妯℃€佹 -->
+    <div class="modal fade" id="productModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modal-title"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="modal-body">
+                    <!-- 鍟嗗搧璇︽儏灏嗛€氳繃JavaScript鍔ㄦ€佸姞杞?-->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">鍏抽棴</button>
+                    <button type="button" class="btn btn-primary" id="buy-btn">绔嬪嵆璐拱</button>
+                    <button type="button" class="btn btn-outline-secondary" id="favorite-btn">
+                        <i class="far fa-heart"></i> 鏀惰棌
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+        // 鍏ㄥ眬鍙橀噺
+        let currentPage = 0;
+        const pageSize = 12;
+        let isLoading = false;
+        let user = null;
+
+        // 鍒濆鍖?
+        document.addEventListener('DOMContentLoaded', function() {
+            checkLoginStatus();
+            loadCategories();
+            loadProducts();
+        });
+
+        // 妫€鏌ョ櫥褰曠姸鎬?
+        function checkLoginStatus() {
+            user = localStorage.getItem('user');
+            if (user) {
+                user = JSON.parse(user);
+                document.getElementById('login-btn').classList.add('d-none');
+                document.getElementById('register-btn').classList.add('d-none');
+                document.getElementById('user-menu').classList.remove('d-none');
+            }
+        }
+
+        // 鍔犺浇鍒嗙被
+        function loadCategories() {
+            axios.get('http://localhost:8081/api/category/active')
+                .then(response => {
+                    const categories = response.data.data;
+                    const container = document.getElementById('categories-container');
+                    container.innerHTML = '';
+                    
+                    categories.forEach(category => {
+                        const categoryCard = `
+                            <div class="col-md-3">
+                                <div class="category-card" onclick="viewCategory(${category.id})">
+                                    <div class="category-icon">
+                                        <i class="fas fa-${category.icon || 'box'}"></i>
+                                    </div>
+                                    <h5>${category.name}</h5>
+                                </div>
+                            </div>
+                        `;
+                        container.innerHTML += categoryCard;
+                    });
+                })
+                .catch(error => {
+                    console.error('鍔犺浇鍒嗙被澶辫触:', error);
+                });
+        }
+
+        // 鍔犺浇鍟嗗搧
+        function loadProducts() {
+            if (isLoading) return;
+            isLoading = true;
+
+            axios.get(`http://localhost:8081/api/product?page=${currentPage}&size=${pageSize}`)
+                .then(response => {
+                    const products = response.data.data.content;
+                    const container = document.getElementById('products-container');
+                    
+                    products.forEach(product => {
+                        const productCard = `
+                            <div class="col-md-3">
+                                <div class="card product-card" onclick="viewProduct(${product.id})">
+                                    <img src="${product.images ? product.images.split(',')[0] : 'https://via.placeholder.com/300x200?text=鍟嗗搧鍥剧墖'}" 
+                                         class="card-img-top product-image" alt="${product.title}">
+                                    <div class="card-body">
+                                        <h5 class="card-title">${product.title}</h5>
+                                        <p class="card-text text-muted" style="height: 40px; overflow: hidden;">
+                                            ${product.description || '鏆傛棤鎻忚堪'}
+                                        </p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="price">楼${product.price}</span>
+                                            <span class="badge bg-secondary">${product.viewCount} 娴忚</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        container.innerHTML += productCard;
+                    });
+                    
+                    currentPage++;
+                    isLoading = false;
+                })
+                .catch(error => {
+                    console.error('鍔犺浇鍟嗗搧澶辫触:', error);
+                    isLoading = false;
+                });
+        }
+
+        // 鍔犺浇鏇村鍟嗗搧
+        function loadMoreProducts() {
+            loadProducts();
+        }
+
+        // 鏌ョ湅鍟嗗搧璇︽儏
+        function viewProduct(productId) {
+            axios.get(`http://localhost:8081/api/product/${productId}`)
+                .then(response => {
+                    const product = response.data.data;
+                    document.getElementById('modal-title').textContent = product.title;
+                    
+                    const images = product.images ? product.images.split(',') : [];
+                    let imageHtml = '';
+                    images.forEach(img => {
+                        imageHtml += `<img src="${img}" class="img-fluid mb-3 rounded" alt="${product.title}">`;
+                    });
+                    if (images.length === 0) {
+                        imageHtml = `<img src="https://via.placeholder.com/600x400?text=鍟嗗搧鍥剧墖" class="img-fluid mb-3 rounded" alt="${product.title}">`;
+                    }
+                    
+                    document.getElementById('modal-body').innerHTML = `
+                        <div class="row">
+                            <div class="col-md-6">
+                                ${imageHtml}
+                            </div>
+                            <div class="col-md-6">
+                                <h4 class="price">楼${product.price}</h4>
+                                <p class="mb-3"><i class="fas fa-eye"></i> ${product.viewCount} 娴忚</p>
+                                <p class="mb-3"><i class="fas fa-thumbs-up"></i> ${product.likeCount} 鐐硅禐</p>
+                                <p class="mb-3"><i class="fas fa-map-marker-alt"></i> ${product.location || '鏈煡浣嶇疆'}</p>
+                                <h5>鍟嗗搧鎻忚堪</h5>
+                                <p class="mt-2">${product.description || '鏆傛棤鎻忚堪'}</p>
+                                <div class="mt-4">
+                                    <button class="btn btn-primary w-100" onclick="buyProduct(${product.id})">绔嬪嵆璐拱</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    // 妫€鏌ユ槸鍚﹀凡鏀惰棌
+                    if (user) {
+                        axios.get(`http://localhost:8081/api/favorite/check?userId=${user.id}&productId=${productId}`)
+                            .then(response => {
+                                const isFavorite = response.data.data;
+                                const favoriteBtn = document.getElementById('favorite-btn');
+                                if (isFavorite) {
+                                    favoriteBtn.innerHTML = '<i class="fas fa-heart text-danger"></i> 宸叉敹钘?;
+                                } else {
+                                    favoriteBtn.innerHTML = '<i class="far fa-heart"></i> 鏀惰棌';
+                                }
+                            });
+                    }
+                    
+                    // 鏄剧ず妯℃€佹
+                    const modal = new bootstrap.Modal(document.getElementById('productModal'));
+                    modal.show();
+                })
+                .catch(error => {
+                    console.error('鍔犺浇鍟嗗搧璇︽儏澶辫触:', error);
+                });
+        }
+
+        // 璐拱鍟嗗搧
+        function buyProduct(productId) {
+            if (!user) {
+                alert('璇峰厛鐧诲綍');
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // 杩欓噷鍙互璺宠浆鍒拌鍗曢〉闈㈡垨鏄剧ず璁㈠崟琛ㄥ崟
+            window.location.href = `order.html?productId=${productId}`;
+        }
+
+        // 鎼滅储鍟嗗搧
+        function searchProducts() {
+            const keyword = document.getElementById('search-input').value;
+            if (keyword) {
+                window.location.href = `search.html?keyword=${keyword}`;
+            }
+        }
+
+        // 鑻遍泟鍖烘悳绱?
+        function heroSearch() {
+            const keyword = document.getElementById('hero-search').value;
+            if (keyword) {
+                window.location.href = `search.html?keyword=${keyword}`;
+            }
+        }
+
+        // 鏌ョ湅鍒嗙被
+        function viewCategory(categoryId) {
+            window.location.href = `category.html?id=${categoryId}`;
+        }
+
+        // 閫€鍑虹櫥褰?
+        function logout() {
+            localStorage.removeItem('user');
+            window.location.reload();
+        }
+    </script>
+</body>
+</html>
+

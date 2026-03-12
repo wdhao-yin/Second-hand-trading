@@ -1,0 +1,220 @@
+﻿﻿﻿﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鍒嗙被 - 浜屾墜浜ゆ槗骞冲彴</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+        }
+        
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background-color: var(--light-color);
+        }
+        
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .category-card {
+            text-align: center;
+            padding: 30px;
+            border-radius: 8px;
+            background-color: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+        }
+        
+        .category-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 瀵艰埅鏍?-->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-shopping-bag"></i> 浜屾墜浜ゆ槗骞冲彴
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">棣栭〉</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="categories.html">鍒嗙被</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="publish.html">鍙戝竷鍟嗗搧</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <div class="search-box me-3">
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="鎼滅储鍟嗗搧..." id="search-input">
+                            <button class="btn btn-outline-primary" onclick="searchProducts()">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <a href="login.html" class="btn btn-outline-primary me-2" id="login-btn">鐧诲綍</a>
+                    <a href="register.html" class="btn btn-primary" id="register-btn">娉ㄥ唽</a>
+                    <div class="dropdown ms-3 d-none" id="user-menu">
+                        <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="profile.html">涓汉涓績</a></li>
+                            <li><a class="dropdown-item" href="my-products.html">鎴戠殑鍟嗗搧</a></li>
+                            <li><a class="dropdown-item" href="my-orders.html">鎴戠殑璁㈠崟</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="logout()">閫€鍑虹櫥褰?/a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 鍒嗙被椤甸潰 -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">鍟嗗搧鍒嗙被</h2>
+            <div class="row g-4" id="categories-container">
+                <!-- 鍒嗙被灏嗛€氳繃JavaScript鍔ㄦ€佸姞杞?-->
+            </div>
+        </div>
+    </section>
+
+    <!-- 椤佃剼 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h4>鍏充簬鎴戜滑</h4>
+                    <p>浜屾墜浜ゆ槗骞冲彴鑷村姏浜庝负鐢ㄦ埛鎻愪緵瀹夊叏銆佷究鎹风殑浜屾墜鍟嗗搧浜ゆ槗鏈嶅姟銆?/p>
+                </div>
+                <div class="col-md-4">
+                    <h4>蹇€熼摼鎺?/h4>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-light">棣栭〉</a></li>
+                        <li><a href="categories.html" class="text-light">鍒嗙被</a></li>
+                        <li><a href="publish.html" class="text-light">鍙戝竷鍟嗗搧</a></li>
+                        <li><a href="about.html" class="text-light">鍏充簬鎴戜滑</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h4>鑱旂郴鎴戜滑</h4>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-envelope"></i> contact@secondhand.com</li>
+                        <li><i class="fas fa-phone"></i> 138-0013-8000</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <p>&copy; 2026 浜屾墜浜ゆ槗骞冲彴. 淇濈暀鎵€鏈夋潈鍒?</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+        // 鍏ㄥ眬鍙橀噺
+        let user = null;
+
+        // 鍒濆鍖?
+        document.addEventListener('DOMContentLoaded', function() {
+            checkLoginStatus();
+            loadCategories();
+        });
+
+        // 妫€鏌ョ櫥褰曠姸鎬?
+        function checkLoginStatus() {
+            user = localStorage.getItem('user');
+            if (user) {
+                user = JSON.parse(user);
+                document.getElementById('login-btn').classList.add('d-none');
+                document.getElementById('register-btn').classList.add('d-none');
+                document.getElementById('user-menu').classList.remove('d-none');
+            }
+        }
+
+        // 鍔犺浇鍒嗙被
+        function loadCategories() {
+            axios.get('http://localhost:8081/api/category/active')
+                .then(response => {
+                    const categories = response.data.data;
+                    const container = document.getElementById('categories-container');
+                    container.innerHTML = '';
+                    
+                    categories.forEach(category => {
+                        const categoryCard = `
+                            <div class="col-md-3">
+                                <div class="category-card" onclick="viewCategory(${category.id})">
+                                    <div class="category-icon">
+                                        <i class="fas fa-${category.icon || 'box'}"></i>
+                                    </div>
+                                    <h3>${category.name}</h3>
+                                    <p class="text-muted">${category.description || '鏆傛棤鎻忚堪'}</p>
+                                </div>
+                            </div>
+                        `;
+                        container.innerHTML += categoryCard;
+                    });
+                })
+                .catch(error => {
+                    console.error('鍔犺浇鍒嗙被澶辫触:', error);
+                });
+        }
+
+        // 鏌ョ湅鍒嗙被
+        function viewCategory(categoryId) {
+            window.location.href = `category.html?id=${categoryId}`;
+        }
+
+        // 鎼滅储鍟嗗搧
+        function searchProducts() {
+            const keyword = document.getElementById('search-input').value;
+            if (keyword) {
+                window.location.href = `search.html?keyword=${keyword}`;
+            }
+        }
+
+        // 閫€鍑虹櫥褰?
+        function logout() {
+            localStorage.removeItem('user');
+            window.location.reload();
+        }
+    </script>
+</body>
+</html>
+
